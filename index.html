@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0a0c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Пепел Подземелий — Тёмный Гримуар</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" data-biome="town">
+    <div id="damage-vignette" class="damage-vignette"></div>
+    <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+    <!-- Экран выбора класса / старта -->
+    <section id="screen-start" class="screen active">
+      <div class="start-hero grimoire-frame">
+        <div id="start-emblem" class="emblem"></div>
+        <h1>Пепел Подземелий</h1>
+        <p class="subtitle">Тёмный гримуар • Открытый мир и Подземелье</p>
+      </div>
+
+      <div id="resume-container" class="hidden">
+        <button id="btn-resume" class="btn btn-gold btn-block">
+          <span>Продолжить летопись</span>
+          <small id="resume-info"></small>
+        </button>
+      </div>
+
+      <div class="section-label">Начало летописи</div>
+      <div id="class-list" class="class-list"></div>
+
+      <div class="start-footer">
+        <div id="best-run-info" class="best-run"></div>
+      </div>
+    </section>
+
+    <!-- Основной игровой экран -->
+    <section id="screen-game" class="screen">
+      <!-- Компактная верхняя панель статуса -->
+      <header class="hud">
+        <div class="hud-top">
+          <div class="hud-hero">
+            <span id="hud-icon" class="hud-icon"></span>
+            <div class="hud-identity">
+              <div class="hud-name-row">
+                <span id="hud-name">Герой</span>
+                <span id="hud-lvl" class="badge">Ур. 1 • ★1</span>
+              </div>
+              <div class="mini-stats">
+                <span id="mini-atk"></span>
+                <span id="mini-def"></span>
+                <span id="mini-crit"></span>
+              </div>
+            </div>
+          </div>
+          <div class="hud-controls">
+            <div class="currency-stack">
+              <div class="gold-pill" title="Золото"><span id="ico-gold"></span><span id="hud-gold">0</span></div>
+              <div class="orns-pill" title="Монеты Заката"><span id="ico-sunset"></span><span id="hud-orns">0</span></div>
+            </div>
+            <button id="btn-sound" class="icon-btn" title="Звук"></button>
+            <button id="btn-menu" class="icon-btn" title="Меню"></button>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div class="bar-wrap">
+            <div class="bar-label"><span id="lbl-hp">HP</span><span id="hp-text">0/0</span></div>
+            <div class="bar-track"><div id="hp-bar" class="bar-fill hp"></div></div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar-label"><span id="lbl-mp">MP</span><span id="mp-text">0/0</span></div>
+            <div class="bar-track"><div id="mp-bar" class="bar-fill mp"></div></div>
+          </div>
+          <div class="bar-wrap bar-xp">
+            <div class="bar-track"><div id="xp-bar" class="bar-fill xp"></div></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Атмосферный баннер текущей локации -->
+      <div id="scene-banner" class="scene-banner">
+        <div class="scene-left">
+          <span id="scene-icon" class="scene-icon"></span>
+          <div class="scene-text">
+            <div id="hud-floor" class="scene-title">Пепельный Приют</div>
+            <div id="scene-sub" class="scene-sub">День 1 • Безопасно</div>
+          </div>
+        </div>
+        <div id="scene-badge" class="scene-badge hidden"></div>
+      </div>
+
+      <!-- Визуальная арена боя в стиле Orna (видна в бою) -->
+      <div id="battle-arena" class="battle-arena hidden">
+        <div class="arena-top">
+          <div class="arena-enemy-meta">
+            <div id="enemy-name" class="arena-enemy-name">Враг</div>
+            <div id="enemy-intent" class="arena-enemy-intent">Намерение: Атака</div>
+            <div id="enemy-statuses" class="status-row"></div>
+          </div>
+          <button id="btn-toggle-log" type="button" class="arena-log-btn" title="Журнал боя"></button>
+        </div>
+
+        <div class="arena-stage">
+          <div class="arena-fighter arena-hero">
+            <div class="arena-sprites">
+              <div id="arena-minion-sprite" class="arena-minion hidden"></div>
+              <div id="arena-hero-sprite" class="arena-sprite-box hero-idle"></div>
+            </div>
+            <div class="arena-bars">
+              <div class="arena-bar-row"><div id="arena-hp-bar" class="arena-bar-fill hp"></div><span id="arena-hp-text">0</span></div>
+              <div class="arena-bar-row"><div id="arena-mp-bar" class="arena-bar-fill mp"></div><span id="arena-mp-text">0</span></div>
+            </div>
+          </div>
+
+          <div class="arena-fighter arena-enemy">
+            <div id="arena-enemy-sprite" class="arena-sprite-box enemy-idle"></div>
+            <div class="arena-bars">
+              <div class="arena-bar-row"><div id="enemy-hp-bar" class="arena-bar-fill enemy"></div><span id="enemy-hp-text">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="arena-last-log" class="arena-last-log"></div>
+        <div id="combat-drawer" class="combat-drawer hidden"></div>
+      </div>
+
+      <!-- Лента событий (текстовый гримуар) -->
+      <main id="log-container" class="log-container" aria-live="polite"></main>
+
+      <!-- Панель действий -->
+      <footer class="action-dock">
+        <div id="actions-grid" class="actions-grid"></div>
+        <div class="dock-nav">
+          <button id="btn-inventory" class="dock-tab"><span id="nav-ico-inv"></span> Вещи <span id="inv-count" class="tab-badge">0</span></button>
+          <button id="btn-classes" class="dock-tab"><span id="nav-ico-cls"></span> Классы</button>
+          <button id="btn-character" class="dock-tab"><span id="nav-ico-chr"></span> Герой</button>
+          <button id="btn-map" class="dock-tab"><span id="nav-ico-map"></span> <span id="nav-map-label">Мир</span></button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Модальное окно -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal-sheet grimoire-sheet">
+        <div class="modal-header">
+          <h2 id="modal-title">Окно</h2>
+          <button id="modal-close" class="icon-btn"></button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Экран конца игры / победы -->
+    <section id="screen-end" class="screen">
+      <div class="end-card grimoire-frame">
+        <div id="end-emblem" class="emblem"></div>
+        <h1 id="end-title">Вы пали в бою</h1>
+        <p id="end-subtitle" class="subtitle"></p>
+        <div id="end-stats" class="end-stats"></div>
+        <button id="btn-restart" class="btn btn-gold btn-block">Начать новую летопись</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/classes_data.js"></script>
+  <script src="js/world_data.js"></script>
+  <script src="js/dungeon_data.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
