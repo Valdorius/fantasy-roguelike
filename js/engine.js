@@ -885,6 +885,10 @@ window.GameEngine = (() => {
     if (enemy.marked > 0) {
       mult += 0.35;
     }
+    const tierGap = Math.max(0, getCurrentTier() - Math.max(1, cls.tier));
+    if (tierGap > 0) {
+      mult *= Math.pow(0.75, tierGap);
+    }
     return mult;
   }
 

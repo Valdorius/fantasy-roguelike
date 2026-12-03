@@ -213,7 +213,7 @@ window.WORLD_DATA = (() => {
 
   function buildScaledEnemy(template, tier, isBoss = false, isElite = false) {
     const t = Math.max(1, tier);
-    const scale = Math.pow(1.22, t - 1);
+    const scale = Math.pow(1.28, t - 1);
     const mult = isBoss ? 2.15 : isElite ? 1.38 : 1.0;
 
     const hp = Math.round((42 * scale + t * 14) * mult);
