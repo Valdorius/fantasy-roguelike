@@ -785,7 +785,7 @@ window.GameEngine = (() => {
   }
 
   function gainXp(amount) {
-    state.hero.xp += amount;
+    state.hero.xp += amount * 10; // TEMP x10 XP for testing
     while (state.hero.xp >= state.hero.xpToNext) {
       state.hero.xp -= state.hero.xpToNext;
       state.hero.level += 1;
