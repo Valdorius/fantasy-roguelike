@@ -913,19 +913,19 @@ window.GameEngine = (() => {
     }
 
     if (e.poison > 0 && e.hp > 0) {
-      const pDmg = Math.round(4 + tier * 2.5);
+      const pDmg = Math.max(3, Math.round(s.atk * 0.35));
       e.hp = Math.max(0, e.hp - pDmg);
       e.poison -= 1;
       addLog(`Яд разъедает <b>${e.name}</b> на <b>${pDmg}</b> урона.`, "combat-player");
     }
     if (e.burn > 0 && e.hp > 0) {
-      const bDmg = Math.round(5 + tier * 2.8);
+      const bDmg = Math.max(3, Math.round(s.atk * 0.4));
       e.hp = Math.max(0, e.hp - bDmg);
       e.burn -= 1;
       addLog(`Огонь обжигает <b>${e.name}</b> на <b>${bDmg}</b> урона.`, "combat-player");
     }
     if (e.bleed > 0 && e.hp > 0) {
-      const blDmg = Math.round(5 + tier * 2.6);
+      const blDmg = Math.max(3, Math.round(s.atk * 0.38));
       e.hp = Math.max(0, e.hp - blDmg);
       e.bleed -= 1;
       addLog(`Кровотечение отнимает у <b>${e.name}</b> <b>${blDmg}</b> HP.`, "combat-player");
@@ -960,10 +960,13 @@ window.GameEngine = (() => {
         emit("fx", { target: "player", text: "УКЛОН!", kind: "miss" });
         addLog(`Вы ловко уклоняетесь от атаки <b>${e.name}</b>!`, "combat-player");
       } else {
-        const armorMit = intent.type === "magic" ? Math.floor(s.def * 0.35) : s.def;
-        let rawDmg = intent.dmg;
-        if (e.weakened) rawDmg = Math.round(rawDmg * 0.8);
-        let dmg = Math.max(1, rawDmg - armorMit + rand(-1, 2));
+        const effArmor = intent.type === "magic" ? Math.floor(s.def * 0.4) : s.def;
+        const armorFactor = 100 / (100 + effArmor * 2.2);
+        const tierGap = Math.max(0, tier - Math.max(1, cls.tier));
+        const gapMult = 1 + tierGap * 0.18;
+        let rawDmg = intent.dmg * gapMult;
+        if (e.weakened) rawDmg = rawDmg * 0.8;
+        let dmg = Math.max(2, Math.round(rawDmg * armorFactor) + rand(-1, 2));
         if (state.hero.defending) {
           dmg = Math.max(1, Math.round(dmg * (isBulwark ? 0.35 : 0.45)));
         }
@@ -1448,6 +1451,12 @@ window.GameEngine = (() => {
     const idx = state.hero.inventory.findIndex((i) => i.id === itemId);
     if (idx === -1) return;
     const item = state.hero.inventory[idx];
+    const maxGearTier = Math.max(1, getActiveClass().tier) + 1;
+    if ((item.tier || 1) > maxGearTier) {
+      addLog(`Нельзя надеть <b>${item.name}</b> (★${item.tier}): требуется класс не ниже ★${item.tier - 1}.`, "system");
+      emit("update");
+      return;
+    }
     const prev = state.hero.equipment[item.slot];
     state.hero.inventory.splice(idx, 1);
     if (prev) state.hero.inventory.push(prev);

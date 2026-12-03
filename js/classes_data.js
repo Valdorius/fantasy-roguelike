@@ -122,9 +122,9 @@ window.CLASSES_DATA = (() => {
       ],
       passive: { id: "boss_bane", name: "Свет Заката", desc: "+35% урона по боссам." },
       kit: [
-        { id: "sunset_ray", name: "Луч заката", mpCost: 7, mult: 1.5, kind: "magic", burn: 2, desc: "Святой маг. урон + горение." },
-        { id: "prayer", name: "Молитва света", mpCost: 9, mult: 0, kind: "buff", healPct: 0.36, barrierPct: 0.18, desc: "Лечит 36% HP + Барьер 18%." },
-        { id: "holy_judgment", name: "Святой суд", mpCost: 13, mult: 1.85, kind: "magic", healPct: 0.2, minTier: 2, desc: "185% маг. урона + отхил 20%." }
+        { id: "sunset_ray", name: "Луч заката", mpCost: 8, mult: 1.45, kind: "magic", burn: 2, desc: "Святой маг. урон + горение." },
+        { id: "prayer", name: "Молитва света", mpCost: 11, mult: 0, kind: "buff", healPct: 0.24, barrierPct: 0.12, desc: "Лечит 24% HP + Барьер 12%." },
+        { id: "holy_judgment", name: "Святой суд", mpCost: 15, mult: 1.55, kind: "magic", healPct: 0.12, minTier: 2, desc: "155% маг. урона + отхил 12%." }
       ]
     }
   };
