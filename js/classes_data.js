@@ -22,7 +22,10 @@ window.CLASSES_DATA = (() => {
       kit: [
         { id: "power_strike", name: "Мощный удар", mpCost: 6, mult: 1.45, kind: "phys", desc: "145% физ. урона." },
         { id: "shield_wall", name: "Стена щитов", mpCost: 8, mult: 0, kind: "buff", barrierPct: 0.28, defend: true, desc: "Барьер 28% HP и защита." },
-        { id: "shield_bash", name: "Удар щитом", mpCost: 11, mult: 1.65, kind: "phys", stun: 1, minTier: 2, desc: "165% урона и оглушение." }
+        { id: "shield_bash", name: "Удар щитом", mpCost: 11, mult: 1.65, kind: "phys", stun: 1, minTier: 2, desc: "165% урона и оглушение." },
+        { id: "titan_crush", name: "Сокрушение титана", mpCost: 14, mult: 1.85, kind: "phys", weaken: true, minTier: 3, desc: "185% урона и -20% АТК врага." },
+        { id: "aegis_bastion", name: "Несокрушимая эгида", mpCost: 16, mult: 0, kind: "buff", barrierPct: 0.4, healPct: 0.15, defend: true, minTier: 6, desc: "Барьер 40% + 15% HP + блок." },
+        { id: "bastion_wrath", name: "Кара Бастиона", mpCost: 20, mult: 2.25, kind: "phys", stun: 1, minTier: 10, desc: "225% урона и оглушение." }
       ]
     },
     berserk: {
@@ -39,7 +42,10 @@ window.CLASSES_DATA = (() => {
       kit: [
         { id: "rend", name: "Рваный удар", mpCost: 6, mult: 1.35, kind: "phys", bleed: 3, desc: "135% урона и кровотечение." },
         { id: "blood_frenzy", name: "Крик ярости", mpCost: 5, mult: 2.05, kind: "phys", selfHpCostPct: 0.12, desc: "-12% HP ради 205% урона!" },
-        { id: "blood_reap", name: "Кровавая жатва", mpCost: 11, mult: 1.75, kind: "phys", lifesteal: 0.3, minTier: 2, desc: "175% урона и отхил 30%." }
+        { id: "blood_reap", name: "Кровавая жатва", mpCost: 11, mult: 1.75, kind: "phys", lifesteal: 0.3, minTier: 2, desc: "175% урона и отхил 30%." },
+        { id: "axe_whirl", name: "Вихрь секиры", mpCost: 13, mult: 1.05, hits: 2, kind: "phys", bleed: 3, minTier: 3, desc: "2 удара по 105% + кровотечение." },
+        { id: "berserk_rampage", name: "Неистовство", mpCost: 14, mult: 2.35, kind: "phys", selfHpCostPct: 0.14, minTier: 6, desc: "-14% HP ради 235% урона!" },
+        { id: "titan_exec", name: "Казнь титана", mpCost: 19, mult: 2.25, kind: "phys", executeBonus: 0.6, lifesteal: 0.25, minTier: 10, desc: "225% + добивание + отхил." }
       ]
     },
     rogue: {
@@ -56,7 +62,10 @@ window.CLASSES_DATA = (() => {
       kit: [
         { id: "venom_strike", name: "Ядовитый выпад", mpCost: 7, mult: 1.25, kind: "phys", poison: 3, desc: "125% урона и яд (3 хода)." },
         { id: "backstab", name: "Удар в спину", mpCost: 9, mult: 1.7, kind: "phys", guaranteedCrit: true, desc: "Гарантированный крит." },
-        { id: "steel_flurry", name: "Вихрь стали", mpCost: 13, mult: 0.72, hits: 3, kind: "phys", executeBonus: 0.25, minTier: 2, desc: "3 быстрых удара + добивание." }
+        { id: "steel_flurry", name: "Вихрь стали", mpCost: 13, mult: 0.72, hits: 3, kind: "phys", executeBonus: 0.25, minTier: 2, desc: "3 быстрых удара + добивание." },
+        { id: "deadly_toxin", name: "Смертельный яд", mpCost: 14, mult: 1.55, kind: "phys", poison: 4, weaken: true, minTier: 3, desc: "155% урона, сильный яд и -20% АТК." },
+        { id: "blade_dance", name: "Танец клинков", mpCost: 17, mult: 0.65, hits: 4, kind: "phys", minTier: 6, desc: "4 стремительных удара клинками." },
+        { id: "phantom_cut", name: "Призрачный удар", mpCost: 20, mult: 2.35, kind: "phys", guaranteedCrit: true, minTier: 10, desc: "235% урона с гарантированным критом." }
       ]
     },
     ranger: {
@@ -73,7 +82,10 @@ window.CLASSES_DATA = (() => {
       kit: [
         { id: "hunter_mark", name: "Метка добычи", mpCost: 6, mult: 1.15, kind: "phys", mark: 3, desc: "115% урона + Метка (+35% урона)." },
         { id: "heart_shot", name: "Выстрел в сердце", mpCost: 9, mult: 1.75, kind: "phys", bonusCrit: 25, desc: "175% урона (+25% крит)." },
-        { id: "bear_trap", name: "Капкан охотника", mpCost: 11, mult: 1.4, kind: "phys", bleed: 3, stun: 1, minTier: 2, desc: "140% урона, кровь и оглушение." }
+        { id: "bear_trap", name: "Капкан охотника", mpCost: 11, mult: 1.4, kind: "phys", bleed: 3, stun: 1, minTier: 2, desc: "140% урона, кровь и оглушение." },
+        { id: "arrow_volley", name: "Залп стрел", mpCost: 14, mult: 0.72, hits: 3, kind: "phys", minTier: 3, desc: "3 выстрела по 72% урона." },
+        { id: "sniper_shot", name: "Снайперский выстрел", mpCost: 17, mult: 2.15, kind: "phys", bonusCrit: 35, minTier: 6, desc: "215% урона (+35% крит)." },
+        { id: "wild_wrath", name: "Гнев природы", mpCost: 20, mult: 2.2, kind: "phys", mark: 4, bleed: 4, minTier: 10, desc: "220% урона, метка и кровотечение." }
       ]
     },
     mage: {
@@ -88,9 +100,12 @@ window.CLASSES_DATA = (() => {
       ],
       passive: { id: "mana_flow", name: "Поток маны", desc: "Восстанавливает +4 MP каждый ход." },
       kit: [
-        { id: "fireball", name: "Огненный шар", mpCost: 8, mult: 1.6, kind: "magic", burn: 2, desc: "Маг. урон (игнор брони) + огонь." },
+        { id: "fireball", name: "Огненный шар", mpCost: 8, mult: 1.6, kind: "magic", burn: 2, desc: "Маг. урон + огонь." },
         { id: "frost_bolt", name: "Ледяная стрела", mpCost: 9, mult: 1.45, kind: "magic", stunChance: 0.45, desc: "Маг. урон + 45% оглушение." },
-        { id: "cataclysm", name: "Цепь Катаклизма", mpCost: 15, mult: 2.2, kind: "magic", burn: 3, minTier: 2, desc: "Сокрушительная магия + огонь." }
+        { id: "cataclysm", name: "Цепь Катаклизма", mpCost: 15, mult: 2.1, kind: "magic", burn: 3, minTier: 2, desc: "Мощная магия + огонь." },
+        { id: "chain_lightning", name: "Цепная молния", mpCost: 16, mult: 0.95, hits: 2, kind: "magic", stunChance: 0.4, minTier: 3, desc: "2 разряда молнии + шанс оглушения." },
+        { id: "meteor_rain", name: "Метеоритный дождь", mpCost: 19, mult: 2.35, kind: "magic", burn: 3, minTier: 6, desc: "235% маг. урона + сильный ожог." },
+        { id: "absolute_zero", name: "Абсолютный ноль", mpCost: 22, mult: 2.45, kind: "magic", stun: 1, weaken: true, minTier: 10, desc: "245% урона, заморозка и -20% АТК." }
       ]
     },
     necro: {
@@ -107,7 +122,10 @@ window.CLASSES_DATA = (() => {
       kit: [
         { id: "summon_skeleton", name: "Призыв слуги", mpCost: 9, mult: 0, kind: "summon", summonTurns: 4, desc: "Слуга бьёт врага 4 хода." },
         { id: "soul_drain", name: "Похищение души", mpCost: 9, mult: 1.55, kind: "magic", lifesteal: 0.35, desc: "Маг. урон + отхил 35%." },
-        { id: "curse_weak", name: "Проклятие Бездны", mpCost: 12, mult: 1.5, kind: "magic", weaken: true, poison: 3, minTier: 2, desc: "Урон, яд и -20% АТК врага." }
+        { id: "curse_weak", name: "Проклятие Бездны", mpCost: 12, mult: 1.5, kind: "magic", weaken: true, poison: 3, minTier: 2, desc: "Урон, яд и -20% АТК врага." },
+        { id: "bone_spear", name: "Костяное копьё", mpCost: 14, mult: 1.8, kind: "magic", bleed: 3, minTier: 3, desc: "180% маг. урона + кровотечение." },
+        { id: "ash_legion", name: "Легион праха", mpCost: 16, mult: 0, kind: "summon", summonTurns: 7, minTier: 6, desc: "Призывает могучего слугу на 7 ходов." },
+        { id: "abyss_harvest", name: "Жатва Бездны", mpCost: 21, mult: 2.35, kind: "magic", lifesteal: 0.4, minTier: 10, desc: "235% маг. урона + отхил 40%." }
       ]
     },
     cleric: {
@@ -124,7 +142,10 @@ window.CLASSES_DATA = (() => {
       kit: [
         { id: "sunset_ray", name: "Луч заката", mpCost: 8, mult: 1.45, kind: "magic", burn: 2, desc: "Святой маг. урон + горение." },
         { id: "prayer", name: "Молитва света", mpCost: 11, mult: 0, kind: "buff", healPct: 0.24, barrierPct: 0.12, desc: "Лечит 24% HP + Барьер 12%." },
-        { id: "holy_judgment", name: "Святой суд", mpCost: 15, mult: 1.55, kind: "magic", healPct: 0.12, minTier: 2, desc: "155% маг. урона + отхил 12%." }
+        { id: "holy_judgment", name: "Святой суд", mpCost: 15, mult: 1.55, kind: "magic", healPct: 0.12, minTier: 2, desc: "155% маг. урона + отхил 12%." },
+        { id: "heaven_smite", name: "Кара небес", mpCost: 16, mult: 1.85, kind: "magic", stunChance: 0.45, minTier: 3, desc: "185% маг. урона + 45% оглушение." },
+        { id: "consecrate", name: "Освящение", mpCost: 18, mult: 0, kind: "buff", healPct: 0.3, barrierPct: 0.25, defend: true, minTier: 6, desc: "Лечит 30%, Барьер 25% и блок." },
+        { id: "solar_verdict", name: "Солнечный приговор", mpCost: 22, mult: 2.3, kind: "magic", burn: 3, healPct: 0.16, minTier: 10, desc: "230% маг. урона, огонь и отхил 16%." }
       ]
     }
   };

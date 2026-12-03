@@ -1379,6 +1379,40 @@
       });
     } else if (activeModal === "menu") {
       title.innerHTML = `${ICONS.svg("menu")} Меню летописи`;
+
+      const rates = GameEngine.getRates();
+      const rateBox = document.createElement("div");
+      rateBox.className = "map-detail-card";
+      rateBox.innerHTML = `<div class="section-label">Настройки рейтов (для теста)</div>`;
+
+      [
+        ["xp", "Опыт (XP)"],
+        ["orns", "Монеты Заката (🌅)"]
+      ].forEach(([key, lbl]) => {
+        const row = document.createElement("div");
+        row.style.display = "flex";
+        row.style.justifyContent = "space-between";
+        row.style.alignItems = "center";
+        row.style.gap = "6px";
+        const nameEl = document.createElement("span");
+        nameEl.style.fontSize = "12.5px";
+        nameEl.textContent = lbl;
+        const btns = document.createElement("div");
+        btns.style.display = "flex";
+        btns.style.gap = "5px";
+        [1, 5, 10].forEach((val) => {
+          const b = makeBtn(`×${val}`, "", rates[key] === val ? "btn-sm btn-gold" : "btn-sm", () => {
+            SFX.tap();
+            GameEngine.setRate(key, val);
+            renderModal();
+          });
+          btns.appendChild(b);
+        });
+        row.append(nameEl, btns);
+        rateBox.appendChild(row);
+      });
+      body.appendChild(rateBox);
+
       body.appendChild(
         makeBtn("Сохранить сейчас", "Записать прогресс в память браузера", "btn-gold", () => {
           SFX.tap();

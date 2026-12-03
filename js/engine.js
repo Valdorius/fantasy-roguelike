@@ -1,9 +1,15 @@
 window.GameEngine = (() => {
   const SAVE_KEY = "ash_roguelike_save_v6";
   const BEST_KEY = "ash_roguelike_best_v5";
+  const RATES_KEY = "ash_roguelike_rates_v1";
 
   let state = null;
   let listeners = [];
+  let rates = { xp: 10, orns: 10 };
+  try {
+    const savedRates = localStorage.getItem(RATES_KEY);
+    if (savedRates) rates = { ...rates, ...JSON.parse(savedRates) };
+  } catch (_) {}
 
   function rand(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -746,7 +752,7 @@ window.GameEngine = (() => {
     if (state.roomIndex >= state.rooms.length) {
       if (!state.clearedFloors.includes(state.floor)) {
         state.clearedFloors.push(state.floor);
-        const clearOrns = Math.round(18 * Math.pow(1.045, state.floor - 1));
+        const clearOrns = Math.round(18 * Math.pow(1.045, state.floor - 1) * (rates.orns || 1));
         state.orns += clearOrns;
         addLog(`Награда за первую зачистку Этажа ${state.floor}: <b>+${clearOrns} Монет Заката</b>!`, "loot");
       }
@@ -785,7 +791,7 @@ window.GameEngine = (() => {
   }
 
   function gainXp(amount) {
-    state.hero.xp += amount * 10; // TEMP x10 XP for testing
+    state.hero.xp += Math.round(amount * (rates.xp || 1));
     while (state.hero.xp >= state.hero.xpToNext) {
       state.hero.xp -= state.hero.xpToNext;
       state.hero.level += 1;
@@ -832,7 +838,7 @@ window.GameEngine = (() => {
     state.hero.minion = null;
 
     const goldGain = rand(e.gold[0], e.gold[1]);
-    let ornsGain = rand(e.orns[0], e.orns[1]);
+    let ornsGain = Math.round(rand(e.orns[0], e.orns[1]) * (rates.orns || 1));
     const isHunter = cls.passive && cls.passive.id === "hunter_eye";
     if (isHunter) ornsGain = Math.round(ornsGain * 1.2);
 
@@ -1572,6 +1578,15 @@ window.GameEngine = (() => {
     manualSave() {
       save();
       addLog("Прогресс сохранён в памяти устройства.", "system");
+      emit("update");
+    },
+    getRates: () => ({ ...rates }),
+    setRate(key, val) {
+      if (key !== "xp" && key !== "orns") return;
+      rates[key] = Math.max(1, Math.min(20, Number(val) || 1));
+      try {
+        localStorage.setItem(RATES_KEY, JSON.stringify(rates));
+      } catch (_) {}
       emit("update");
     },
     exportSavePayload,
