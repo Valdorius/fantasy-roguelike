@@ -136,34 +136,20 @@ window.DUNGEON_DATA = (() => {
 
   function generateFloorRooms(floorNum) {
     const info = getFloorInfo(floorNum);
-    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    const midOptions = [
-      { type: "campfire", label: "Затухающий костёр", icon: "flame" },
-      { type: "merchant", label: "Лавка теней", icon: "bag" }
-    ];
-    const eventOrFight = () =>
-      Math.random() < 0.52
-        ? { type: "event", label: "Таинственный зал", icon: "scroll" }
-        : { type: "combat", label: "Засада во тьме", icon: "sword" };
-
-    return [
-      { type: "combat", label: "Врата этажа", icon: "sword", done: false },
-      { ...eventOrFight(), done: false },
-      { type: "event", label: "Забытая комната", icon: "scroll", done: false },
-      { type: "combat", label: "Патруль Бездны", icon: "sword", done: false },
-      { ...pick(midOptions), done: false },
-      { ...eventOrFight(), done: false },
-      { type: "event", label: "Алтарь в тени", icon: "scroll", done: false },
-      { type: "combat", label: "Элитный страж", icon: "skull", elite: true, done: false },
-      { ...pick(midOptions), done: false },
-      {
-        type: "boss",
-        label: info.isMegaBossFloor ? `Мега-Босс Этажа ${floorNum}` : `Босс Этажа ${floorNum}`,
-        icon: "crown",
-        mega: info.isMegaBossFloor,
-        done: false
-      }
-    ];
+    const rooms = [];
+    for (let i = 1; i <= 7; i++) {
+      rooms.push({ type: "combat", label: `Волна ${i}/10`, icon: "sword", done: false });
+    }
+    rooms.push({ type: "combat", label: "Элитный страж", icon: "skull", elite: true, done: false });
+    rooms.push({ type: "combat", label: "Авангард Бездны", icon: "skull", elite: true, done: false });
+    rooms.push({
+      type: "boss",
+      label: info.isMegaBossFloor ? `Мега-Босс Этажа ${floorNum}` : `Босс Этажа ${floorNum}`,
+      icon: "crown",
+      mega: info.isMegaBossFloor,
+      done: false
+    });
+    return rooms;
   }
 
   function getTorchModifiers(torch) {
@@ -210,11 +196,8 @@ window.DUNGEON_DATA = (() => {
 
   function getCheckpoints(unlockedFloor) {
     const list = [1];
-    for (let f = 5; f <= unlockedFloor; f += 5) {
+    for (let f = 10; f <= unlockedFloor; f += 10) {
       list.push(f);
-    }
-    if (!list.includes(unlockedFloor)) {
-      list.push(unlockedFloor);
     }
     return list;
   }

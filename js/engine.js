@@ -753,8 +753,17 @@ window.GameEngine = (() => {
       if (state.floor < DUNGEON_DATA.MAX_FLOOR && state.unlockedFloor <= state.floor) {
         state.unlockedFloor = state.floor + 1;
       }
+      if (state.floor % 10 === 0) {
+        const s = getHeroStats();
+        const healHp = Math.round(s.maxHp * 0.65);
+        const healMp = Math.round(s.maxMp * 0.75);
+        state.hero.hp = Math.min(s.maxHp, state.hero.hp + healHp);
+        state.hero.mp = Math.min(s.maxMp, state.hero.mp + healMp);
+        state.torch = 100;
+        addLog(`<b>ЧЕКАП (Этаж ${state.floor})!</b> Восстановлено +${healHp} HP, +${healMp} MP, факел 100% и открыт чекпоинт!`, "heal");
+      }
       state.phase = "floor_cleared";
-      addLog(`<b>Этаж ${state.floor} зачищен!</b> Можно спуститься глубже или подняться на поверхность.`, "loot");
+      addLog(`<b>Этаж ${state.floor} зачищен!</b> Вперёд на Этаж ${state.floor + 1} или на поверхность.`, "loot");
       save();
       emit("update");
     } else {
@@ -771,13 +780,7 @@ window.GameEngine = (() => {
       return;
     }
     const nextFloor = state.floor + 1;
-    const s = getHeroStats();
-    const healHp = Math.round(s.maxHp * 0.22);
-    const healMp = Math.round(s.maxMp * 0.3);
-    state.hero.hp = Math.min(s.maxHp, state.hero.hp + healHp);
-    state.hero.mp = Math.min(s.maxMp, state.hero.mp + healMp);
-    SFX.levelUp();
-    addLog(`Передышка на лестнице: <b>+${healHp} HP, +${healMp} MP</b>.`, "heal");
+    SFX.tap();
     enterDungeon(nextFloor, true);
   }
 

@@ -456,10 +456,11 @@
       grid.classList.add("single-col");
       if (state.floor < DUNGEON_DATA.MAX_FLOOR) {
         const nextInfo = DUNGEON_DATA.getFloorInfo(state.floor + 1);
+        const isCheckupNext = (state.floor + 1) % 10 === 0;
         grid.appendChild(
           makeBtn(
-            `${ICONS.svg("gate")} Спуститься на Этаж ${state.floor + 1}: ${nextInfo.name}`,
-            "+22% HP и +30% MP • 10 комнат",
+            `${ICONS.svg("gate")} Этаж ${state.floor + 1}: ${nextInfo.name}`,
+            isCheckupNext ? "10 боёв • Чекап и Мега-Босс!" : "10 волн боя без передышки",
             "btn-danger",
             () => GameEngine.descendNextFloor()
           )
