@@ -212,20 +212,32 @@ window.WORLD_DATA = (() => {
   });
 
   function buildScaledEnemy(template, tier, isBoss = false, isElite = false) {
-    const t = Math.max(1, tier);
+    const baseTier = Math.max(1, Math.floor(tier));
+    const minLvl = baseTier === 1 ? 1 : (baseTier - 1) * 25;
+    const levelOffset = isBoss
+      ? (baseTier === 1 ? 23 : 24)
+      : isElite
+        ? 16 + Math.floor(Math.random() * 7)
+        : Math.floor(Math.random() * 19);
+    const level = minLvl + levelOffset;
+
+    // Bosses stand at the peak of their star (practically next tier)
+    const t = isBoss ? Math.max(1, tier) + 0.85 : Math.max(1, tier);
     const scale = Math.pow(1.28, t - 1);
-    const mult = isBoss ? 2.15 : isElite ? 1.38 : 1.0;
+    const mult = isBoss ? 2.25 : isElite ? 1.38 : 1.0;
 
     const hp = Math.round((42 * scale + t * 14) * mult);
-    const atk = Math.round((8 * scale + t * 2.4) * (isBoss ? 1.32 : isElite ? 1.18 : 1.0));
-    const def = Math.round((2.2 * scale + t * 1.2) * (isBoss ? 1.3 : 1.0));
-    const xp = Math.round((16 * Math.pow(1.16, t - 1) + t * 5) * (isBoss ? 2.6 : isElite ? 1.45 : 1.0));
+    const atk = Math.round((8 * scale + t * 2.4) * (isBoss ? 1.25 : isElite ? 1.18 : 1.0));
+    const def = Math.round((2.2 * scale + t * 1.2) * (isBoss ? 1.25 : 1.0));
+    const xp = Math.round((16 * Math.pow(1.16, t - 1) + t * 5) * (isBoss ? 2.8 : isElite ? 1.45 : 1.0));
     const baseGold = Math.round((9 * Math.pow(1.15, t - 1) + t * 3) * (isBoss ? 2.8 : isElite ? 1.4 : 1.0));
     const baseOrns = Math.round((6 * Math.pow(1.18, t - 1) + t * 2.5) * (isBoss ? 3.2 : isElite ? 1.5 : 1.0));
 
     return {
       name: isElite && !isBoss ? `Элитный ${template.name}` : template.name,
       style: template.style || "normal",
+      tier: baseTier,
+      level,
       hp,
       atk,
       def,

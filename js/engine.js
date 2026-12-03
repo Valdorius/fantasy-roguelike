@@ -1456,9 +1456,9 @@ window.GameEngine = (() => {
     const idx = state.hero.inventory.findIndex((i) => i.id === itemId);
     if (idx === -1) return;
     const item = state.hero.inventory[idx];
-    const maxGearTier = Math.max(1, getActiveClass().tier) + 1;
+    const maxGearTier = Math.max(1, getActiveClass().tier);
     if ((item.tier || 1) > maxGearTier) {
-      addLog(`Нельзя надеть <b>${item.name}</b> (★${item.tier}): требуется класс не ниже ★${item.tier - 1}.`, "system");
+      addLog(`Нельзя надеть <b>${item.name}</b> (★${item.tier}): требуется класс не ниже ★${item.tier}.`, "system");
       emit("update");
       return;
     }

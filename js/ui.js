@@ -249,7 +249,9 @@
     const cls = GameEngine.getActiveClass();
     const s = GameEngine.getHeroStats();
 
-    $("enemy-name").textContent = e.isMegaBoss ? `${e.name} (Мега-Босс)` : e.isBoss ? `${e.name} (Босс)` : e.name;
+    const enemyTitle = e.isMegaBoss ? `${e.name} (Мега-Босс)` : e.isBoss ? `${e.name} (Босс)` : e.name;
+    const enemyTierBadge = e.tier ? ` • Ур. ${e.level || 1} (★${e.tier}${e.isBoss ? " Пик" : ""})` : "";
+    $("enemy-name").textContent = `${enemyTitle}${enemyTierBadge}`;
     const intentText = e.stunned > 0
       ? "Оглушён — пропустит ход"
       : e.intent.dmg > 0
@@ -975,12 +977,13 @@
 
       reg.subLocations.forEach((sub, idx) => {
         const isHere = state.locationId === sub.id;
+        const reqLvl = sub.tier === 1 ? 1 : (sub.tier - 1) * 25;
         const card = document.createElement("div");
         card.className = "item-card";
         if (isHere) card.style.borderColor = "var(--gold)";
         card.innerHTML = `
           <div class="item-info">
-            <div class="item-name">${ICONS.locationIcon(sub.id)} ${idx + 1}. ${sub.name} <span class="badge">${sub.danger}</span></div>
+            <div class="item-name">${ICONS.locationIcon(sub.id)} ${idx + 1}. ${sub.name} <span class="badge">${sub.danger} • Ур. ${reqLvl}+</span></div>
             <div class="item-meta">${sub.desc}</div>
           </div>
         `;

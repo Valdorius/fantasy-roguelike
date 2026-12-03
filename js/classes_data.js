@@ -279,7 +279,7 @@ window.CLASSES_DATA = (() => {
 
   function calcBonus(branch, tier, isMulti = false) {
     const t = tier;
-    const scale = Math.pow(1.17, t - 1) * (isMulti ? 1.08 : 1.0);
+    const scale = Math.pow(1.25, t - 1) * (isMulti ? 1.1 : 1.0);
     if (isMulti) {
       return {
         hp: Math.round(12 * scale + t * 6),
