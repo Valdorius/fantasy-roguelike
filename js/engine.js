@@ -1507,6 +1507,39 @@ window.GameEngine = (() => {
     emit("reset");
   }
 
+  function exportSavePayload() {
+    const current = state || loadSave();
+    if (!current) return null;
+    return JSON.stringify({
+      app: "ash_roguelike",
+      version: 6,
+      savedAt: new Date().toISOString(),
+      save: current,
+      best: getBestRun()
+    }, null, 2);
+  }
+
+  function importSavePayload(jsonText) {
+    try {
+      const parsed = JSON.parse(jsonText);
+      const loaded = parsed && parsed.save ? parsed.save : parsed;
+      if (!loaded || !loaded.hero || !loaded.hero.activeClassId || !Array.isArray(loaded.hero.unlockedClasses)) {
+        return { ok: false, error: "Неверный формат файла сохранения." };
+      }
+      state = loaded;
+      save();
+      if (parsed && parsed.best) {
+        try {
+          localStorage.setItem(BEST_KEY, JSON.stringify(parsed.best));
+        } catch (_) {}
+      }
+      emit("update");
+      return { ok: true };
+    } catch (_) {
+      return { ok: false, error: "Не удалось прочитать файл сохранения." };
+    }
+  }
+
   return {
     getState: () => state,
     getHeroStats,
@@ -1532,6 +1565,13 @@ window.GameEngine = (() => {
         : WORLD_DATA.getSubLocation(s.locationId).name;
       return `${cls.name} (★${cls.tier}) • Ур. ${s.hero.level} • ${where}`;
     },
+    manualSave() {
+      save();
+      addLog("Прогресс сохранён в памяти устройства.", "system");
+      emit("update");
+    },
+    exportSavePayload,
+    importSavePayload,
     subscribe,
     startNewRun,
     resumeRun,

@@ -101,6 +101,56 @@
     $("best-run-info").textContent = best
       ? `Лучшая летопись: ${best.className} • Этаж ${best.floor}/1000 • Побед: ${best.kills}`
       : "Кольцо Судеб (★1–★20 + мультиклассы) • 6 регионов (72 зоны) • 1000 этажей Бездны";
+
+    const importBtn = makeBtn(
+      `${ICONS.svg("scroll")} Загрузить сохранение с устройства (.json)`,
+      "Восстановить прогресс из резервного файла",
+      "btn-block",
+      () => triggerImportSave(true)
+    );
+    importBtn.style.marginTop = "6px";
+    list.appendChild(importBtn);
+  }
+
+  function downloadSaveFile() {
+    const payload = GameEngine.exportSavePayload();
+    if (!payload) return;
+    const st = GameEngine.getState();
+    const lvl = st ? st.hero.level : 1;
+    const flr = st ? st.unlockedFloor : 1;
+    const blob = new Blob([payload], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ash_save_lvl${lvl}_fl${flr}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function triggerImportSave(fromStart = false) {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".json,application/json";
+    input.addEventListener("change", () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = GameEngine.importSavePayload(String(reader.result || ""));
+        if (!res.ok) {
+          alert(res.error);
+          return;
+        }
+        SFX.levelUp();
+        lastLogId = null;
+        if (fromStart) showScreen("game");
+        else closeModal();
+      };
+      reader.readAsText(file);
+    });
+    input.click();
   }
 
   function hasAnyUnlockableClass() {
@@ -1325,6 +1375,25 @@
       });
     } else if (activeModal === "menu") {
       title.innerHTML = `${ICONS.svg("menu")} Меню летописи`;
+      body.appendChild(
+        makeBtn("Сохранить сейчас", "Записать прогресс в память браузера", "btn-gold", () => {
+          SFX.tap();
+          GameEngine.manualSave();
+          closeModal();
+        })
+      );
+      body.appendChild(
+        makeBtn("Скачать сохранение на устройство (.json)", "Резервная копия в «Загрузки» телефона", "btn-magic", () => {
+          SFX.tap();
+          downloadSaveFile();
+        })
+      );
+      body.appendChild(
+        makeBtn("Загрузить сохранение с устройства (.json)", "Восстановить поход из файла", "", () => {
+          SFX.tap();
+          triggerImportSave(false);
+        })
+      );
       body.appendChild(
         makeBtn("На главный экран", "Прогресс сохранится автоматически", "", () => {
           closeModal();
