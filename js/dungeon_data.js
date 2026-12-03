@@ -120,8 +120,8 @@ window.DUNGEON_DATA = (() => {
     const st = strata[stratumIdx];
     const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][cycle] || `${cycle}`;
     const isMegaBossFloor = f % 10 === 0;
-    // Map floor 1..1000 into effective tier 1..20+ for smooth scaling
-    const effectiveTier = 1 + (f - 1) * 0.22;
+    // Map floor 1..1000 evenly into 20 stars (50 floors per star)
+    const effectiveTier = Math.min(20, 1 + (f - 1) / 50);
 
     return {
       floor: f,

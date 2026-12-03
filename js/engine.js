@@ -786,19 +786,20 @@ window.GameEngine = (() => {
     while (state.hero.xp >= state.hero.xpToNext) {
       state.hero.xp -= state.hero.xpToNext;
       state.hero.level += 1;
-      state.hero.xpToNext = Math.round(state.hero.xpToNext * 1.24 + 18);
-      state.hero.baseMaxHp += 6;
-      state.hero.baseMaxMp += 3;
-      state.hero.baseAtk += 2;
-      state.hero.baseDef += 1;
+      const lvl = state.hero.level;
+      state.hero.xpToNext = Math.round(32 + lvl * 18 + Math.pow(lvl, 1.35) * 4);
+      state.hero.baseMaxHp += 4;
+      state.hero.baseMaxMp += 2;
+      state.hero.baseAtk += 1;
+      if (lvl % 2 === 0) state.hero.baseDef += 1;
       const s = getHeroStats();
       state.hero.hp = Math.min(s.maxHp, state.hero.hp + Math.round(s.maxHp * 0.35));
       state.hero.mp = Math.min(s.maxMp, state.hero.mp + Math.round(s.maxMp * 0.45));
       SFX.levelUp();
-      addLog(`<b>Новый уровень (${state.hero.level})!</b> +6 HP, +3 MP, +2 АТК, +1 ЗАЩ.`, "loot");
-      if ((state.hero.level - 1) % 5 === 0 && state.hero.level > 1) {
-        const newTier = Math.min(20, Math.floor((state.hero.level - 1) / 5) + 1);
-        addLog(`<b>Доступен Тир классов ★${newTier}!</b> Откройте «Классы».`, "loot");
+      addLog(`<b>Новый уровень (${lvl})!</b> +4 HP, +2 MP, +1 АТК${lvl % 2 === 0 ? ", +1 ЗАЩ" : ""}.`, "loot");
+      if (lvl % 25 === 0) {
+        const newTier = Math.min(20, Math.floor(lvl / 25) + 1);
+        addLog(`<b>Доступна новая звезда классов ★${newTier}!</b> Откройте «Классы».`, "loot");
       }
     }
   }

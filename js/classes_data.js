@@ -310,7 +310,7 @@ window.CLASSES_DATA = (() => {
 
   // ===== 7 PRIMARY RAYS (★1 → ★20) =====
   for (let tier = 1; tier <= 20; tier++) {
-    const reqLevel = tier === 1 ? 1 : (tier - 1) * 5 + 1;
+    const reqLevel = tier === 1 ? 1 : (tier - 1) * 25;
     const cost = calcTierCost(tier);
     const radius = tier * RING_STEP;
 
