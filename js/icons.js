@@ -68,5 +68,45 @@ window.ICONS = (() => {
     return svg("compass");
   }
 
-  return { svg, classIcon, locationIcon };
+  const CLASS_SPRITE_MAP = {
+    novice: "novice",
+    tank: "tank",
+    berserk: "berserk",
+    rogue: "rogue",
+    ranger: "ranger",
+    mage: "mage",
+    necro: "necro",
+    cleric: "cleric",
+    mc_juggernaut: "tank",
+    mc_bloodblade: "berserk",
+    mc_shadowhunter: "rogue",
+    mc_arcaneranger: "ranger",
+    mc_archlich: "necro",
+    mc_inquisitor: "cleric",
+    mc_paladin: "tank"
+  };
+
+  function classSprite(classId, extraCls = "") {
+    let key = "novice";
+    if (window.CLASSES_DATA) {
+      const cls = CLASSES_DATA.getClass(classId);
+      if (cls && CLASS_SPRITE_MAP[cls.branch]) key = CLASS_SPRITE_MAP[cls.branch];
+    }
+    return `<img class="px-sprite ${extraCls}" src="assets/sprites/${key}.png" alt="" draggable="false" />`;
+  }
+
+  function enemySprite(e, extraCls = "") {
+    const n = (e && e.name ? e.name : "").toLowerCase();
+    let key = "enemy_goblin";
+    if (e && e.isMegaBoss || /дракон|виверн|змей/.test(n)) key = "enemy_dragon";
+    else if (e && e.isBoss || /демон|архи|повелитель|владыка|дьявол/.test(n)) key = "enemy_demon";
+    else if (/волк|звер|пёс|медведь|вепрь|паук|гонч/.test(n)) key = "enemy_wolf";
+    else if (/голем|страж|колосс|титан|камен/.test(n) || (e && e.style === "heavy")) key = "enemy_golem";
+    else if (/вампир|упыр|рыцарь|барон|лорд/.test(n)) key = "enemy_vampire";
+    else if (/скелет|кост|лич|мертв|нежит|призрак/.test(n)) key = "enemy_skeleton";
+    else if (/культ|маг|чернокниж|ведьм|шаман|жрец/.test(n) || (e && e.style === "magic")) key = "enemy_cultist";
+    return `<img class="px-sprite ${extraCls}" src="assets/sprites/${key}.png" alt="" draggable="false" />`;
+  }
+
+  return { svg, classIcon, locationIcon, classSprite, enemySprite };
 })();

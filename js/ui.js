@@ -209,21 +209,18 @@
 
     // Sprites
     const heroBox = $("arena-hero-sprite");
-    heroBox.innerHTML = ICONS.classIcon(cls.id);
-    heroBox.style.borderColor = cls.color || "rgba(228, 184, 97, 0.55)";
+    heroBox.innerHTML = ICONS.classSprite(cls.id);
 
     const minionBox = $("arena-minion-sprite");
     if (h.minion && h.minion.turns > 0) {
       minionBox.classList.remove("hidden");
-      minionBox.innerHTML = ICONS.svg("skull");
+      minionBox.innerHTML = `<img class="px-sprite" src="assets/sprites/minion.png" alt="" draggable="false" />`;
     } else {
       minionBox.classList.add("hidden");
     }
 
     const enemyBox = $("arena-enemy-sprite");
-    const enemyIco = e.isBoss ? "crown" : e.style === "magic" ? "orb" : e.style === "heavy" ? "shield" : "skull";
-    enemyBox.innerHTML = ICONS.svg(enemyIco, "ico-lg");
-    enemyBox.style.borderColor = e.isBoss ? "#ff5b5b" : e.isElite ? "#cfa355" : "rgba(228, 184, 97, 0.4)";
+    enemyBox.innerHTML = ICONS.enemySprite(e, e.isBoss ? "boss-scale" : "");
 
     // Arena bars
     $("arena-hp-text").textContent = h.barrier > 0 ? `${h.hp}+${h.barrier}` : `${h.hp}/${s.maxHp}`;

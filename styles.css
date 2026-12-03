@@ -1579,35 +1579,41 @@ h1 {
   gap: 2px;
 }
 
-.arena-sprite-box {
+.px-sprite {
   width: 64px;
   height: 64px;
-  border-radius: 14px;
-  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.08), rgba(10, 8, 10, 0.55));
-  border: 1.5px solid rgba(228, 184, 97, 0.45);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.72));
+  pointer-events: none;
+}
+
+.px-sprite.boss-scale {
+  width: 78px;
+  height: 78px;
+}
+
+.arena-sprite-box {
+  width: 72px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.65);
-}
-
-.arena-sprite-box svg {
-  width: 38px;
-  height: 38px;
 }
 
 .arena-minion {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: rgba(20, 16, 24, 0.85);
-  border: 1px solid #4ec4b2;
-  color: #4ec4b2;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: -8px;
+  margin-right: -12px;
   z-index: 2;
+}
+
+.arena-minion .px-sprite {
+  width: 44px;
+  height: 44px;
 }
 
 .hero-idle {
@@ -1620,8 +1626,7 @@ h1 {
 
 .arena-sprite-box.hit-flash {
   animation: hitShake 0.28s ease;
-  border-color: #ff5b5b;
-  box-shadow: 0 0 18px rgba(255, 80, 80, 0.7);
+  filter: brightness(1.9) drop-shadow(0 0 12px rgba(255, 70, 70, 0.9));
 }
 
 @keyframes arenaBob {
