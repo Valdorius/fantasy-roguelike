@@ -895,10 +895,6 @@ window.GameEngine = (() => {
     if (enemy.marked > 0) {
       mult += 0.35;
     }
-    const tierGap = Math.max(0, getCurrentTier() - Math.max(1, cls.tier));
-    if (tierGap > 0) {
-      mult *= Math.pow(0.75, tierGap);
-    }
     return mult;
   }
 
@@ -976,9 +972,7 @@ window.GameEngine = (() => {
       } else {
         const effArmor = intent.type === "magic" ? Math.floor(s.def * 0.4) : s.def;
         const armorFactor = 100 / (100 + effArmor * 2.2);
-        const tierGap = Math.max(0, tier - Math.max(1, cls.tier));
-        const gapMult = 1 + tierGap * 0.18;
-        let rawDmg = intent.dmg * gapMult;
+        let rawDmg = intent.dmg;
         if (e.weakened) rawDmg = rawDmg * 0.8;
         let dmg = Math.max(2, Math.round(rawDmg * armorFactor) + rand(-1, 2));
         if (state.hero.defending) {
@@ -1210,8 +1204,17 @@ window.GameEngine = (() => {
     if (!state || !state.hero.consumables[id] || state.hero.consumables[id] <= 0) return false;
     const s = getHeroStats();
 
+    if (state.phase === "combat" && (id === "hp_potion" || id === "mp_potion") && state.enemy) {
+      if ((state.enemy.potionsUsed || 0) >= 3) {
+        addLog("Лимит зелий в одном бою исчерпан (макс. 3)!", "system");
+        emit("update");
+        return false;
+      }
+      state.enemy.potionsUsed = (state.enemy.potionsUsed || 0) + 1;
+    }
+
     if (id === "hp_potion") {
-      const heal = Math.round(s.maxHp * 0.45);
+      const heal = Math.round(s.maxHp * 0.35);
       state.hero.hp = Math.min(s.maxHp, state.hero.hp + heal);
       state.hero.consumables.hp_potion -= 1;
       SFX.heal();

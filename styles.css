@@ -452,6 +452,7 @@ h1 {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  flex: 1;
 }
 
 .hud-icon {
@@ -469,16 +470,17 @@ h1 {
 
 .hud-identity {
   min-width: 0;
+  flex: 1;
 }
 
 .hud-name-row {
   display: flex;
   align-items: center;
-  gap: 5px;
+  flex-wrap: wrap;
+  gap: 4px;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 14px;
-  white-space: nowrap;
+  font-size: 13.5px;
 }
 
 .badge {

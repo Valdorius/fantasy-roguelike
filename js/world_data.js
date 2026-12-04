@@ -223,14 +223,15 @@ window.WORLD_DATA = (() => {
 
     // Bosses stand at the peak of their star (practically next tier)
     const t = isBoss ? Math.max(1, tier) + 0.85 : Math.max(1, tier);
-    const scale = Math.pow(1.28, t - 1);
-    const mult = isBoss ? 2.25 : isElite ? 1.38 : 1.0;
+    const effLvl = isBoss ? level + 16 : level;
+    const scale = Math.pow(1.16, t - 1);
+    const mult = isBoss ? 1.85 : isElite ? 1.35 : 1.0;
 
-    const hp = Math.round((42 * scale + t * 14) * mult);
-    const atk = Math.round((8 * scale + t * 2.4) * (isBoss ? 1.25 : isElite ? 1.18 : 1.0));
-    const def = Math.round((2.2 * scale + t * 1.2) * (isBoss ? 1.25 : 1.0));
-    const xp = Math.round((16 * Math.pow(1.16, t - 1) + t * 5) * (isBoss ? 2.8 : isElite ? 1.45 : 1.0));
-    const baseGold = Math.round((9 * Math.pow(1.15, t - 1) + t * 3) * (isBoss ? 2.8 : isElite ? 1.4 : 1.0));
+    const hp = Math.round((48 + effLvl * 5.0) * scale * mult);
+    const atk = Math.round((10 + effLvl * 0.78) * scale * (isBoss ? 1.15 : isElite ? 1.12 : 1.0));
+    const def = Math.round((3 + effLvl * 0.38) * Math.pow(1.15, t - 1) * (isBoss ? 1.15 : 1.0));
+    const xp = Math.round((16 * Math.pow(1.18, t - 1) + t * 5) * (isBoss ? 2.8 : isElite ? 1.45 : 1.0));
+    const baseGold = Math.round((9 * Math.pow(1.16, t - 1) + t * 3) * (isBoss ? 2.8 : isElite ? 1.4 : 1.0));
     const baseOrns = Math.round((6 * Math.pow(1.18, t - 1) + t * 2.5) * (isBoss ? 3.2 : isElite ? 1.5 : 1.0));
 
     return {
